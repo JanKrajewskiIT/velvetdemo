@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { ErrorState, Heading, Text } from '@jankrajewskiit/ui';
-import { createMemo, createResource, For, Show } from 'solid-js';
+import { createMemo, Errored, For, Loading, refresh, Show } from 'solid-js';
 
 import { browserDiagnostics } from '../../browserDiagnostics';
 import type { LibraryGroup } from '../../library/types';
@@ -19,12 +19,8 @@ export const LibraryGroupView = (props: LibraryGroupViewProps) => {
   const text = useLibraryText();
   const anchor = () => groupAnchor(props.group);
   const ids = createMemo(() => new Set(specimenIdsMatching(text, props.group, props.query)));
-  const [loaded, { refetch }] = createResource(
-    () => props.group,
-    (group) => group.load(),
-  );
-  const hasError = (): boolean => loaded.state === 'errored';
-  const specimens = () => (hasError() ? undefined : loaded()?.filter((specimen) => ids().has(specimen.id)));
+  const loaded = createMemo(() => props.group.load());
+  const specimens = createMemo(() => loaded().filter((specimen) => ids().has(specimen.id)));
 
   return (
     <section class={styles.group} id={anchor()} aria-labelledby={`${anchor()}-title`}>
@@ -44,30 +40,34 @@ export const LibraryGroupView = (props: LibraryGroupViewProps) => {
           {ts('showcase.library.specimenCount', { count: ids().size })}
         </Text>
       </header>
-      <Show when={hasError()}>
-        <ErrorState
-          title={ts('showcase.library.loadFailed')}
-          onRetry={() => {
-            void Promise.resolve(refetch()).catch(() => browserDiagnostics.reportError('chunk'));
-          }}
-        />
-      </Show>
-      <Show
-        when={specimens()}
-        fallback={
-          <Show when={!hasError()}>
+      <Errored
+        fallback={(_error, reset) => (
+          <ErrorState
+            title={ts('showcase.library.loadFailed')}
+            onRetry={() => {
+              reset();
+              void refresh(loaded).catch(() => browserDiagnostics.reportError('chunk'));
+            }}
+          />
+        )}
+      >
+        <Loading
+          on={props.group}
+          fallback={
             <Text as="p" variant="caption" mono tone="tertiary" class={styles.loading} role="status">
               {ts('showcase.library.loading')}
             </Text>
+          }
+        >
+          <Show when={specimens()}>
+            {(items) => (
+              <div class={styles.cards}>
+                <For each={items()}>{(specimen) => <SpecimenCard group={props.group} specimen={specimen} />}</For>
+              </div>
+            )}
           </Show>
-        }
-      >
-        {(items) => (
-          <div class={styles.cards}>
-            <For each={items()}>{(specimen) => <SpecimenCard group={props.group} specimen={specimen} />}</For>
-          </div>
-        )}
-      </Show>
+        </Loading>
+      </Errored>
     </section>
   );
 };

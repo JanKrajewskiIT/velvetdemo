@@ -106,7 +106,7 @@ export const VirtualListDemo = () => {
         <Button
           size="sm"
           variant="secondary"
-          aria-pressed={failNextLoad()}
+          aria-pressed={failNextLoad() ? 'true' : 'false'}
           onClick={() => setFailNextLoad((value) => !value)}
         >
           {ts('library.data.virtualList.failNextLoad')}

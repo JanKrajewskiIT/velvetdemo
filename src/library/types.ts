@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 const _SPECIMEN_SPANS = [4, 6, 8, 12] as const;
 

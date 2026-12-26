@@ -8,7 +8,7 @@ import {
 } from '@jankrajewskiit/data';
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Button, Text } from '@jankrajewskiit/ui';
-import { batch, createMemo, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 
 import { type Member, MEMBERS, ROLE_LABEL_KEY } from './members';
 
@@ -49,11 +49,10 @@ export const ServerDataGridDemo = () => {
   });
   const pageCount = () => Math.max(1, Math.ceil(result().length / PAGE_SIZE));
   const rows = createMemo(() => result().slice(page() * PAGE_SIZE, (page() + 1) * PAGE_SIZE));
-  const changeView = (next: GridViewState) =>
-    batch(() => {
-      setPage(0);
-      setView(next);
-    });
+  const changeView = (next: GridViewState) => {
+    setPage(0);
+    setView(next);
+  };
   const processSelection = ({ keys, loadedRows }: GridBulkSelection<Member>) => (
     <Button
       size="sm"

@@ -56,7 +56,7 @@ const LiveWash = (props: { base: WashBase }) => {
       class={styles.live}
       data-on-color={props.base.onColor ? '' : undefined}
       style={{ '--live-base': `var(${props.base.token})` }}
-      aria-pressed={selected()}
+      aria-pressed={selected() ? 'true' : 'false'}
       onClick={() => setSelected((value) => !value)}
     >
       {props.base.token}

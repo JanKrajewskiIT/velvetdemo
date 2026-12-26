@@ -1,6 +1,7 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Button, Chip, Count, Input, LiveRegion, Text, VisuallyHidden } from '@jankrajewskiit/ui';
-import { createSignal, type JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { createSignal } from 'solid-js';
 
 import styles from './A11yContractDemo.module.css';
 

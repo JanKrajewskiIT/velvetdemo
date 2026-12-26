@@ -180,7 +180,7 @@ export const DataGridDemo = () => {
             <Button
               size="sm"
               variant="secondary"
-              aria-pressed={failNextSave()}
+              aria-pressed={failNextSave() ? 'true' : 'false'}
               onClick={() => setFailNextSave((value) => !value)}
             >
               {ts('library.data.editing.failNextSave')}

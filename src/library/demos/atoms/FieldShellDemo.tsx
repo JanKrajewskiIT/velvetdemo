@@ -28,7 +28,7 @@ export const FieldShellDemo = () => {
             <Control invalid prefix="@">
               <ControlInput
                 id={control.id}
-                aria-invalid={control.invalid}
+                aria-invalid={control.invalid ? 'true' : 'false'}
                 aria-describedby={control.describedBy}
                 required={control.required}
                 value="velvet"
@@ -76,7 +76,7 @@ export const FieldShellDemo = () => {
             <ControlInput
               aria-label={ts('library.atoms.fieldShell.readOnly')}
               value={ts('library.atoms.fieldShell.readOnly')}
-              readOnly
+              readonly
             />
           </Control>
         </Grid>

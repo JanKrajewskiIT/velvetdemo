@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Text } from '@jankrajewskiit/ui';
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import styles from './LayoutRhythmDemo.module.css';
 import { TokenBarList } from './TokenBarList';
@@ -20,7 +20,7 @@ export const LayoutRhythmDemo = () => {
   const { ts } = useI18n();
   const [columns, setColumns] = createSignal<readonly number[]>([]);
 
-  onMount(() => {
+  onSettled(() => {
     const count = Number.parseInt(readTokenValue('--grid-columns'), 10);
     setColumns(Array.from({ length: count }, (_, index) => index + 1));
   });

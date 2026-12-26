@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Badge, type StatusTone } from '@jankrajewskiit/ui';
-import { createSignal, mergeProps, onCleanup, onMount, Show } from 'solid-js';
+import { createSignal, merge, onSettled, Show } from 'solid-js';
 
 import { type ContrastLevel, contrastLevel, formatRatio } from './contrast';
 import styles from './ContrastValue.module.css';
@@ -28,7 +28,7 @@ export interface ContrastValueProps {
 
 export const ContrastValue = (props: ContrastValueProps) => {
   const { ts } = useI18n();
-  const merged = mergeProps({ over: '--bg-raised' } satisfies Partial<ContrastValueProps>, props);
+  const merged = merge({ over: '--bg-raised' } satisfies Partial<ContrastValueProps>, props);
   const [ratio, setRatio] = createSignal<number>();
   let probe: HTMLSpanElement | undefined;
 
@@ -36,11 +36,11 @@ export const ContrastValue = (props: ContrastValueProps) => {
     if (probe) setRatio(measureContrast(probe, merged.foreground, merged.background, merged.over));
   };
 
-  onMount(() => {
+  onSettled(() => {
     measure();
     const observer = new MutationObserver(measure);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   return (

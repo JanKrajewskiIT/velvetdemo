@@ -1,4 +1,4 @@
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import { formatPx, measureLength } from '../space/tokenValues';
 import styles from './NestedDiagram.module.css';
@@ -11,7 +11,7 @@ export interface NestedDiagramProps {
 
 export const NestedDiagram = (props: NestedDiagramProps) => {
   const [formula, setFormula] = createSignal('');
-  onMount(() => {
+  onSettled(() => {
     const outer = formatPx(measureLength(`var(${props.outerRadius})`));
     const inset = formatPx(measureLength(`var(${props.inset})`));
     const inner = formatPx(measureLength(`calc(var(${props.outerRadius}) - var(${props.inset}))`));

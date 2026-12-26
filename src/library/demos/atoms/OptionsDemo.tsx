@@ -28,7 +28,7 @@ export const OptionsDemo = () => {
               class={styles.button}
               type="button"
               aria-label={ts('library.atoms.options.sortRecent')}
-              aria-pressed={sort() === 'recent'}
+              aria-pressed={sort() === 'recent' ? 'true' : 'false'}
               onClick={() => setSort('recent')}
               onFocus={() => setActive('Recently updated')}
               onBlur={() => setActive(undefined)}
@@ -49,7 +49,7 @@ export const OptionsDemo = () => {
               class={styles.button}
               type="button"
               aria-label={ts('library.atoms.options.sortName')}
-              aria-pressed={sort() === 'name'}
+              aria-pressed={sort() === 'name' ? 'true' : 'false'}
               onClick={() => setSort('name')}
               onFocus={() => setActive('Name')}
               onBlur={() => setActive(undefined)}

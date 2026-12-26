@@ -18,15 +18,18 @@ const SPECIMEN_COUNT = countSpecimens(LIBRARY_GROUPS);
 export const App = () => {
   const { ts } = useI18n();
 
-  createEffect(() => {
-    document.title = ts('showcase.meta.title');
-  });
+  createEffect(
+    () => ts('showcase.meta.title'),
+    (title) => {
+      document.title = title;
+    },
+  );
 
   return (
     <>
       <SkipLink href="#main" />
       <ShowcaseNav />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabindex={-1}>
         <Hero groupCount={LIBRARY_GROUPS.length} specimenCount={SPECIMEN_COUNT} />
         <BrandBand />
         <FoundationsSection />

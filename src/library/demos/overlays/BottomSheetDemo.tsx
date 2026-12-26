@@ -26,7 +26,7 @@ export const BottomSheetDemo = () => {
           </Button>
         }
       >
-        <Input label={ts('library.overlays.demo.link')} readOnly defaultValue="velvet.example/p/q3-roadmap" />
+        <Input label={ts('library.overlays.demo.link')} readonly defaultValue="velvet.example/p/q3-roadmap" />
       </BottomSheet>
     </Stack>
   );

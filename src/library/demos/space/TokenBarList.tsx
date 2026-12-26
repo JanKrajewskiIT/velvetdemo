@@ -1,4 +1,4 @@
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import styles from './TokenBarList.module.css';
 import { formatPx, measureToken, readTokenValue } from './tokenValues';
@@ -23,7 +23,9 @@ export const measure = (token: string): Measured => {
 
 export const TokenBarList = (props: TokenBarListProps) => {
   const [rows, setRows] = createSignal<readonly Measured[]>([]);
-  onMount(() => setRows(props.tokens.map(measure)));
+  onSettled(() => {
+    setRows(props.tokens.map(measure));
+  });
 
   const maxPx = () => Math.max(1, ...rows().map((row) => row.px));
   const currentToken = (): string | undefined => {

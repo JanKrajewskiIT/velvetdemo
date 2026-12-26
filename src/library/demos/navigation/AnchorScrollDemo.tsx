@@ -30,7 +30,7 @@ export const AnchorScrollDemo = () => {
           role="region"
           aria-label={ts('library.navigation.demos.anchor.region')}
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users scroll the long content
-          tabIndex={0}
+          tabindex={0}
         >
           <For each={sections()}>
             {(section) => (

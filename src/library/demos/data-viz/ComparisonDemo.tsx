@@ -24,7 +24,7 @@ export const ComparisonDemo = () => {
             <Button
               size="sm"
               variant={selected().includes(candidate.id) ? 'soft' : 'secondary'}
-              aria-pressed={selected().includes(candidate.id)}
+              aria-pressed={selected().includes(candidate.id) ? 'true' : 'false'}
               onClick={() => toggle(candidate.id)}
             >
               {candidate.label}

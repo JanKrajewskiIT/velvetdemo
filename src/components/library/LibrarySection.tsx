@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Button, Input, Select, Text } from '@jankrajewskiit/ui';
-import { createMemo, createSignal, For, onCleanup, onMount, Show, untrack } from 'solid-js';
+import { createMemo, createSignal, For, onSettled, Show, untrack } from 'solid-js';
 
 import { countSpecimens } from '../../library/countSpecimens';
 import type { LibraryGroup } from '../../library/types';
@@ -39,9 +39,9 @@ export const LibrarySection = (props: LibrarySectionProps) => {
     if (group) setSelectedId(groupAnchor(group));
   };
 
-  onMount(() => {
+  onSettled(() => {
     window.addEventListener('hashchange', selectFromHash);
-    onCleanup(() => window.removeEventListener('hashchange', selectFromHash));
+    return () => window.removeEventListener('hashchange', selectFromHash);
   });
 
   const specimenTotal = () => countSpecimens(props.groups);
@@ -97,7 +97,7 @@ export const LibrarySection = (props: LibrarySectionProps) => {
                   {(item) => (
                     <Button
                       variant={scope() === item ? 'soft' : 'ghost'}
-                      aria-pressed={scope() === item}
+                      aria-pressed={scope() === item ? 'true' : 'false'}
                       onClick={() => setScope(item)}
                     >
                       {ts(SCOPE_LABEL_KEYS[item])}

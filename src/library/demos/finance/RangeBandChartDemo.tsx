@@ -24,10 +24,20 @@ export const RangeBandChartDemo = () => {
   return (
     <Stack>
       <Stack direction="row" wrap role="group" aria-label={ts('library.finance.controls.scenario')}>
-        <Button size="sm" variant="secondary" aria-pressed={!stress()} onClick={() => setStress(false)}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-pressed={!stress() ? 'true' : 'false'}
+          onClick={() => setStress(false)}
+        >
           {ts('library.finance.controls.baseline')}
         </Button>
-        <Button size="sm" variant="secondary" aria-pressed={stress()} onClick={() => setStress(true)}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-pressed={stress() ? 'true' : 'false'}
+          onClick={() => setStress(true)}
+        >
           {ts('library.finance.controls.stress')}
         </Button>
       </Stack>

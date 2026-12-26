@@ -90,10 +90,20 @@ export const TableDemo = () => {
       renderExpanded={(row) => <span class={styles.detail}>{row.email}</span>}
       toolbar={
         <>
-          <Button size="sm" variant="secondary" aria-pressed={fixed()} onClick={() => setFixed((value) => !value)}>
+          <Button
+            size="sm"
+            variant="secondary"
+            aria-pressed={fixed() ? 'true' : 'false'}
+            onClick={() => setFixed((value) => !value)}
+          >
             {ts('library.data.table.fixedLayout')}
           </Button>
-          <Button size="sm" variant="secondary" aria-pressed={loading()} onClick={() => setLoading((value) => !value)}>
+          <Button
+            size="sm"
+            variant="secondary"
+            aria-pressed={loading() ? 'true' : 'false'}
+            onClick={() => setLoading((value) => !value)}
+          >
             {ts('library.data.actions.loadingState')}
           </Button>
         </>

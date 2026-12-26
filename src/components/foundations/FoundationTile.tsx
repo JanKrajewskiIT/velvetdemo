@@ -1,5 +1,6 @@
 import { Heading, Text } from '@jankrajewskiit/ui';
-import { type JSX, Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { Show } from 'solid-js';
 
 import { cx } from '../../styles/cx';
 import styles from './FoundationTile.module.css';

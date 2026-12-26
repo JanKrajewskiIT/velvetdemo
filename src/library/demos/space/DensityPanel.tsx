@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Button, Input, Text } from '@jankrajewskiit/ui';
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import styles from './DensityPanel.module.css';
 import { formatPx, measureToken } from './tokenValues';
@@ -39,7 +39,7 @@ export const DensityPanel = (props: DensityPanelProps) => {
   let root: HTMLElement | undefined;
   const [heights, setHeights] = createSignal<Readonly<Record<string, string>>>({});
 
-  onMount(() => {
+  onSettled(() => {
     const scope = root;
     if (!scope) return;
     setHeights(Object.fromEntries(TOKENS.map((token) => [token, formatPx(measureToken(token, scope))])));

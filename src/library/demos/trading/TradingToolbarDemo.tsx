@@ -7,7 +7,7 @@ import {
 } from '@jankrajewskiit/data';
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Stack } from '@jankrajewskiit/ui';
-import { batch, createMemo, createSignal, Show } from 'solid-js';
+import { createMemo, createSignal, Show } from 'solid-js';
 
 import {
   CANDLE_COUNT,
@@ -30,11 +30,10 @@ export const TradingToolbarDemo = () => {
   const data = createMemo(() => makeTradingPoints(interval()));
   const start = () => Math.min(offset(), CANDLE_COUNT - count());
   const visible = createMemo(() => data().slice(start(), start() + count()));
-  const fit = () =>
-    batch(() => {
-      setCount(CANDLE_COUNT);
-      setOffset(0);
-    });
+  const fit = () => {
+    setCount(CANDLE_COUNT);
+    setOffset(0);
+  };
   const zoom = (factor: number) =>
     setCount((current) => Math.max(MIN_WINDOW_SIZE, Math.min(CANDLE_COUNT, Math.round(current * factor))));
   const pan = (fraction: number) =>

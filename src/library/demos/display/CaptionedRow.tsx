@@ -1,5 +1,5 @@
 import { SectionLabel } from '@jankrajewskiit/ui';
-import type { JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 import styles from './CaptionedRow.module.css';
 
