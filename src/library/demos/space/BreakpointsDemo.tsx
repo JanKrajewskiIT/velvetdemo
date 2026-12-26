@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Text } from '@jankrajewskiit/ui';
-import { createSignal, onCleanup, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import styles from './BreakpointsDemo.module.css';
 import { TokenBarList } from './TokenBarList';
@@ -11,11 +11,11 @@ export const BreakpointsDemo = () => {
   const { ts } = useI18n();
   const [viewport, setViewport] = createSignal(0);
 
-  onMount(() => {
+  onSettled(() => {
     const update = () => setViewport(window.innerWidth);
     update();
     window.addEventListener('resize', update);
-    onCleanup(() => window.removeEventListener('resize', update));
+    return () => window.removeEventListener('resize', update);
   });
 
   return (

@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Text } from '@jankrajewskiit/ui';
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import { formatPx, measureToken } from '../space/tokenValues';
 import styles from './BorderWidthsDemo.module.css';
@@ -39,7 +39,9 @@ const COLOURS = [
 export const BorderWidthsDemo = () => {
   const { ts } = useI18n();
   const [sizes, setSizes] = createSignal<readonly string[]>([]);
-  onMount(() => setSizes(WIDTHS.map((width) => formatPx(measureToken(width.token)))));
+  onSettled(() => {
+    setSizes(WIDTHS.map((width) => formatPx(measureToken(width.token))));
+  });
 
   return (
     <div class={styles.root}>

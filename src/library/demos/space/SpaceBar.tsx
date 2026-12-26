@@ -1,4 +1,4 @@
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import styles from './SpaceBar.module.css';
 import { formatPx, measureToken } from './tokenValues';
@@ -9,7 +9,9 @@ export interface SpaceBarProps {
 
 export const SpaceBar = (props: SpaceBarProps) => {
   const [value, setValue] = createSignal('');
-  onMount(() => setValue(formatPx(measureToken(props.token))));
+  onSettled(() => {
+    setValue(formatPx(measureToken(props.token)));
+  });
 
   return (
     <li class={styles.row}>

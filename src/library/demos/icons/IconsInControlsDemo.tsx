@@ -1,6 +1,7 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Badge, Button, IconButton, IconTile, Input, Text } from '@jankrajewskiit/ui';
-import { For, type JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { For } from 'solid-js';
 
 import styles from './IconsInControlsDemo.module.css';
 

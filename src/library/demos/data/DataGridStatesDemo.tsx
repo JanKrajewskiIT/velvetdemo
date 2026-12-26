@@ -41,12 +41,17 @@ export const DataGridStatesDemo = () => {
         <Button
           size="sm"
           variant="secondary"
-          aria-pressed={status() === 'loading'}
+          aria-pressed={status() === 'loading' ? 'true' : 'false'}
           onClick={() => setStatus('loading')}
         >
           {ts('library.data.states.showLoading')}
         </Button>
-        <Button size="sm" variant="secondary" aria-pressed={status() === 'error'} onClick={() => setStatus('error')}>
+        <Button
+          size="sm"
+          variant="secondary"
+          aria-pressed={status() === 'error' ? 'true' : 'false'}
+          onClick={() => setStatus('error')}
+        >
           {ts('library.data.states.showError')}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => setStatus('ready')}>

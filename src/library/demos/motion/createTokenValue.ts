@@ -4,6 +4,11 @@ import { readToken } from './readToken';
 
 export const createTokenValue = (token: Accessor<string>): Accessor<string> => {
   const [value, setValue] = createSignal('');
-  createEffect(() => setValue(readToken(token())));
+  createEffect(
+    () => token(),
+    (name) => {
+      setValue(readToken(name));
+    },
+  );
   return value;
 };

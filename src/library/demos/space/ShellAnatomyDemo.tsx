@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Segmented, SegmentedItem, Text } from '@jankrajewskiit/ui';
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import styles from './ShellAnatomyDemo.module.css';
 import { formatPx, measureToken } from './tokenValues';
@@ -32,7 +32,7 @@ export const ShellAnatomyDemo = () => {
   const [sidebar, setSidebar] = createSignal<SidebarState>('expanded');
   const [measures, setMeasures] = createSignal<Readonly<Record<string, string>>>({});
 
-  onMount(() => {
+  onSettled(() => {
     setMeasures(Object.fromEntries(MEASURES.map((entry) => [entry.token, formatPx(measureToken(entry.token))])));
   });
 

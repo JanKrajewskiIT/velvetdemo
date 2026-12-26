@@ -9,7 +9,7 @@ import {
   readThemePreference,
   Text,
 } from '@jankrajewskiit/ui';
-import { createSignal, onCleanup, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import styles from './NavbarDemo.module.css';
 import { NAV_ITEMS } from './navigationData';
@@ -39,10 +39,10 @@ export const NavbarDemo = () => {
   };
   const changeLocale = () => setLocale(locale() === 'en' ? 'pl' : 'en');
 
-  onMount(() => {
+  onSettled(() => {
     const observer = new MutationObserver(() => setTheme(readThemePreference()));
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   return (

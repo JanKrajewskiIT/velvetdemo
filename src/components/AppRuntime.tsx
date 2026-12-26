@@ -1,7 +1,8 @@
 import { installPreloadRecovery, observeAsyncErrors, observeWebVitals } from '@jankrajewskiit/configs/browser';
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Alert, Button } from '@jankrajewskiit/ui';
-import { createSignal, type JSX, onCleanup, onMount, Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { createSignal, onSettled, Show } from 'solid-js';
 
 import { browserDiagnostics } from '../browserDiagnostics';
 
@@ -9,7 +10,7 @@ export const AppRuntime = (props: { children: JSX.Element }) => {
   const { ts } = useI18n();
   const [reload, setReload] = createSignal<() => boolean>();
   const [blocked, setBlocked] = createSignal(false);
-  onMount(() => {
+  onSettled(() => {
     const stopErrors = observeAsyncErrors(() => browserDiagnostics.reportError('async'));
     let active = true;
     let stopMetrics: (() => void) | undefined;
@@ -26,12 +27,12 @@ export const AppRuntime = (props: { children: JSX.Element }) => {
         else stop();
       })
       .catch(() => browserDiagnostics.reportError('bootstrap'));
-    onCleanup(() => {
+    return () => {
       active = false;
       stopRecovery();
       stopErrors();
       stopMetrics?.();
-    });
+    };
   });
   return (
     <>

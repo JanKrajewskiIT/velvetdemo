@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 import { cx } from '../../../styles/cx';
 import styles from './PreviewTile.module.css';

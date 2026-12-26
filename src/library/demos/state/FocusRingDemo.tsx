@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { Button, Checkbox, Input } from '@jankrajewskiit/ui';
-import type { JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 import styles from './FocusRingDemo.module.css';
 

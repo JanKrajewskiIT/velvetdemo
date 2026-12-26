@@ -1,5 +1,5 @@
 import { Text } from '@jankrajewskiit/ui';
-import { createSignal, For, onCleanup, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import { cx } from '../../styles/cx';
 import { EASINGS } from './foundationsData';
@@ -10,9 +10,9 @@ const TOGGLE_MS = 1600;
 export const MotionTile = () => {
   const [forward, setForward] = createSignal(false);
 
-  onMount(() => {
+  onSettled(() => {
     const timer = setInterval(() => setForward((current) => !current), TOGGLE_MS);
-    onCleanup(() => clearInterval(timer));
+    return () => clearInterval(timer);
   });
 
   return (

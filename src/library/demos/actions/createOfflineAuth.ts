@@ -63,7 +63,6 @@ const createDemoUser = (role: string, config: OidcAuthConfig): DemoUser => {
 
 export const createOfflineAuth = (demoId: OfflineAuthDemoId) => {
   const registry = useContext(OfflineAuthRegistryContext);
-  if (!registry) throw new Error('Offline auth demos require OfflineAuthShowcaseProvider.');
   const config: OidcAuthConfig = {
     ...DEMO_CONFIG,
     clientId: demoId,

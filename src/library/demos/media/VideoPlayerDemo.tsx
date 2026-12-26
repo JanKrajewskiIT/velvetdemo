@@ -1,6 +1,6 @@
 import { useI18n } from '@jankrajewskiit/i18n';
 import { MediaFrame, Stack, Text, VideoPlayer } from '@jankrajewskiit/ui';
-import { createMemo, createSignal, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
+import { createMemo, createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 
 import { createDemoVideo, revokeDemoVideo } from './createDemoVideo';
 import { sampleImage } from './sampleImages';
@@ -19,7 +19,7 @@ export const VideoPlayerDemo = () => {
     return state.kind === 'ready' ? state.url : undefined;
   });
 
-  onMount(() => {
+  onSettled(() => {
     const controller = new AbortController();
     void createDemoVideo(controller.signal)
       .then((url) => {
@@ -32,11 +32,11 @@ export const VideoPlayerDemo = () => {
           setFailed(true);
         }
       });
-    onCleanup(() => {
+    return () => {
       controller.abort();
       const url = readyUrl();
       if (url) revokeDemoVideo(url);
-    });
+    };
   });
 
   return (

@@ -25,7 +25,7 @@ export const DisclosureDismissDemo = () => {
         <SectionLabel>Chevron</SectionLabel>
         <Button
           variant="secondary"
-          aria-expanded={open()}
+          aria-expanded={open() ? 'true' : 'false'}
           aria-controls={panelId}
           iconRight={<Chevron open={open()} />}
           onClick={() => setOpen(!open())}

@@ -17,18 +17,20 @@ export const useDebouncedValue = (value: () => string, delay: number) => {
 export const DEFAULT_DELAY = 200;
 `;
 
-export const DIFF_NEW_TEXT = `import { createEffect, createSignal, onCleanup } from 'solid-js';
+export const DIFF_NEW_TEXT = `import { createEffect, createSignal } from 'solid-js';
 
 export const DEFAULT_DELAY = 250;
 
 export const useDebouncedValue = (value: () => string, delay = DEFAULT_DELAY) => {
   const [debounced, setDebounced] = createSignal(value());
 
-  createEffect(() => {
-    const next = value();
-    const timer = window.setTimeout(() => setDebounced(next), delay);
-    onCleanup(() => window.clearTimeout(timer));
-  });
+  createEffect(
+    () => value(),
+    (next) => {
+      const timer = window.setTimeout(() => setDebounced(next), delay);
+      return () => window.clearTimeout(timer);
+    },
+  );
 
   return debounced;
 };

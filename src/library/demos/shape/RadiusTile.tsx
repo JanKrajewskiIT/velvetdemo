@@ -1,5 +1,5 @@
 import { useI18n } from '@jankrajewskiit/i18n';
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import { formatPx, measureToken } from '../space/tokenValues';
 import styles from './RadiusTile.module.css';
@@ -14,7 +14,7 @@ export interface RadiusTileProps {
 export const RadiusTile = (props: RadiusTileProps) => {
   const { ts } = useI18n();
   const [value, setValue] = createSignal('');
-  onMount(() => {
+  onSettled(() => {
     const px = measureToken(props.token);
     setValue(px >= PILL_THRESHOLD_PX ? ts('library.shape.radiusScale.pill') : formatPx(px));
   });

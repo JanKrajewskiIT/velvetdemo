@@ -30,7 +30,7 @@ export const FilledTwinsDemo = () => {
               <button
                 type="button"
                 class={styles.toggle}
-                aria-pressed={selection().has(name)}
+                aria-pressed={selection().has(name) ? 'true' : 'false'}
                 onClick={() => toggle(name)}
               >
                 <Glyph name={filledIcon(name, selection().has(name))} class={styles.glyph} />

@@ -1,4 +1,4 @@
-import { type Accessor, createEffect, createSignal, onCleanup, onMount } from 'solid-js';
+import { type Accessor, createEffect, createSignal, onCleanup, onSettled } from 'solid-js';
 
 import { createReducedMotion } from './createReducedMotion';
 import { parseMs, readToken } from './readToken';
@@ -43,8 +43,15 @@ export const createMotionPlayback = (longestDurationToken: string): MotionPlayba
     schedule();
   };
 
-  onMount(() => setLongestMs(parseMs(readToken(longestDurationToken))));
-  createEffect(schedule);
+  onSettled(() => {
+    setLongestMs(parseMs(readToken(longestDurationToken)));
+  });
+  createEffect(
+    () => [reduced(), longestMs(), speed()] as const,
+    () => {
+      schedule();
+    },
+  );
   onCleanup(stop);
 
   return { reduced, speed, setSpeed, atEnd: () => reduced() || forward(), replay };

@@ -23,7 +23,7 @@ export const MemberNameEditor = (props: MemberNameEditorProps) => {
       aria-label={ts('library.data.editing.memberNameLabel')}
       aria-invalid={props.context.error ? 'true' : undefined}
       aria-describedby={props.context.error ? props.context.errorId : undefined}
-      readOnly={props.context.pending}
+      readonly={props.context.pending}
       value={props.context.draft}
       onInput={(event) => props.context.setDraft(event.currentTarget.value)}
       onBlur={() => props.context.commit()}

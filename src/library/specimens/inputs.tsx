@@ -76,7 +76,7 @@ export const inputSpecimens: readonly Specimen<SpecimenIdOf<typeof inputsEn>>[] 
           />
           <Input
             label={ts('library.inputs.specimens.inputs-input.nickname')}
-            maxLength={NICKNAME_LIMIT}
+            maxlength={NICKNAME_LIMIT}
             showCount
             hint={ts('library.inputs.specimens.inputs-input.nicknameHint')}
           />
@@ -94,7 +94,7 @@ export const inputSpecimens: readonly Specimen<SpecimenIdOf<typeof inputsEn>>[] 
           />
           <Input
             label={ts('library.inputs.specimens.inputs-input.readOnly')}
-            readOnly
+            readonly
             value={ts('library.inputs.specimens.inputs-input.readOnlyValue')}
           />
         </div>
@@ -113,7 +113,7 @@ export const inputSpecimens: readonly Specimen<SpecimenIdOf<typeof inputsEn>>[] 
             autoResize
             rows={3}
             maxRows={6}
-            maxLength={DESCRIPTION_LIMIT}
+            maxlength={DESCRIPTION_LIMIT}
             showCount
             placeholder={ts('library.inputs.specimens.inputs-textarea.descriptionPlaceholder')}
             hint={ts('library.inputs.specimens.inputs-textarea.descriptionHint')}
@@ -134,7 +134,7 @@ export const inputSpecimens: readonly Specimen<SpecimenIdOf<typeof inputsEn>>[] 
           <Textarea
             label={ts('library.inputs.specimens.inputs-textarea.readOnly')}
             rows={2}
-            readOnly
+            readonly
             defaultValue={ts('library.inputs.specimens.inputs-textarea.readOnlyValue')}
           />
         </div>

@@ -25,7 +25,7 @@ export const FieldHintDemo = () => {
             id={id}
             value={value()}
             required
-            aria-invalid={invalid()}
+            aria-invalid={invalid() ? 'true' : 'false'}
             aria-describedby={hintId}
             onInput={(event) => setValue(event.currentTarget.value)}
           />

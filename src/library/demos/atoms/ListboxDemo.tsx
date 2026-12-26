@@ -100,7 +100,7 @@ export const ListboxDemo = () => {
             list = element;
           }}
           class={styles.list}
-          tabIndex={0}
+          tabindex={0}
           aria-label={ts('library.atoms.listbox.label')}
           aria-describedby={`${id}-help`}
           aria-activedescendant={`${id}-${active()}`}

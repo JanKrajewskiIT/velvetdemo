@@ -39,7 +39,7 @@ export const SplitPaneDemo = () => {
               {(item, index) => (
                 <Button
                   variant={index() === selected() ? 'soft' : 'ghost'}
-                  aria-pressed={index() === selected()}
+                  aria-pressed={index() === selected() ? 'true' : 'false'}
                   onClick={() => setSelected(index())}
                 >
                   {item.from}

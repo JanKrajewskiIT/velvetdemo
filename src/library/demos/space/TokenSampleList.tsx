@@ -1,4 +1,4 @@
-import { createSignal, For, onMount } from 'solid-js';
+import { createSignal, For, onSettled } from 'solid-js';
 
 import { measure, type Measured } from './TokenBarList';
 import styles from './TokenSampleList.module.css';
@@ -26,7 +26,9 @@ const SHAPE_CLASS: Record<TokenSampleShape, string | undefined> = {
 
 export const TokenSampleList = (props: TokenSampleListProps) => {
   const [rows, setRows] = createSignal<readonly Measured[]>([]);
-  onMount(() => setRows(props.items.map((item) => measure(item.token))));
+  onSettled(() => {
+    setRows(props.items.map((item) => measure(item.token)));
+  });
 
   return (
     <ul class={styles.list}>

@@ -1,5 +1,5 @@
 import { useI18n } from '@jankrajewskiit/i18n';
-import { createSignal, onCleanup, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import styles from './TypeRoleRow.module.css';
 import type { TypeRole, TypeSampleKey } from './typeRoles';
@@ -32,11 +32,11 @@ export const TypeRoleRow = (props: TypeRoleRowProps) => {
     setMetrics(`${Math.round(Number.parseFloat(computed.fontSize))} px · ${computed.fontWeight}`);
   };
 
-  onMount(() => {
+  onSettled(() => {
     measure();
     const observer = new ResizeObserver(measure);
     if (sample) observer.observe(sample);
-    onCleanup(() => observer.disconnect());
+    return () => observer.disconnect();
   });
 
   return (

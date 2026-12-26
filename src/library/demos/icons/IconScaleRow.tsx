@@ -1,5 +1,5 @@
 import { Glyph } from '@jankrajewskiit/ui';
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 
 import { formatPx, measureToken } from '../space/tokenValues';
 import styles from './IconScaleRow.module.css';
@@ -12,7 +12,9 @@ export interface IconScaleRowProps {
 
 export const IconScaleRow = (props: IconScaleRowProps) => {
   const [size, setSize] = createSignal('');
-  onMount(() => setSize(formatPx(measureToken(props.token))));
+  onSettled(() => {
+    setSize(formatPx(measureToken(props.token)));
+  });
 
   return (
     <li class={styles.row}>
